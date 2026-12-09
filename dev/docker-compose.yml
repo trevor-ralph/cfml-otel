@@ -219,10 +219,10 @@ services:
     volumes: ["..:/app/cfml-otel:ro", "./coldbox:/opt/coldbox:ro", "./testbox:/opt/testbox:ro", "..:/opt/cbmodules/cfmlotel-renamed:ro"]
 
   # ---- tools: started only by `docker compose run --rm <name>` -------------------------------------
-  # Maven on JDK 25, the current long-term-support Java (.github/dependabot.yml keeps it off end-of-life JDK 26)
+  # Maven on JDK 25, the current long-term-support Java (.github/dependabot.yml keeps it off the non-LTS JDKs after it)
   build:
     profiles: ["tools"]
-    image: maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
+    image: maven:3.10-eclipse-temurin-25@sha256:b4410cb65ff3657c711920266bb61a6aa66604e844a60de1524410bf90c30a3e
     working_dir: /src
     entrypoint: ["bash", "-c", "./build.sh && bash dev/fetch-test-deps.sh"]
     volumes: ["..:/src", "m2:/root/.m2"]
