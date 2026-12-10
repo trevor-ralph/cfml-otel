@@ -222,7 +222,7 @@ services:
   # Maven on JDK 25, the current long-term-support Java (.github/dependabot.yml keeps it off the non-LTS JDKs after it)
   build:
     profiles: ["tools"]
-    image: maven:3.10-eclipse-temurin-25@sha256:b4410cb65ff3657c711920266bb61a6aa66604e844a60de1524410bf90c30a3e
+    image: maven:3-eclipse-temurin-27@sha256:6cf6dbf7adbc1b36134edad7a1f0f0b3c1b2426f0ad9d1816e8aced6cee814c8
     working_dir: /src
     entrypoint: ["bash", "-c", "./build.sh && bash dev/fetch-test-deps.sh"]
     volumes: ["..:/src", "m2:/root/.m2"]
