@@ -5,6 +5,12 @@ release notes.
 
 ## [Unreleased]
 
+### Changed
+- The build image is Maven 3.10 on JDK 25 (was Maven 3.9). The poms now pin the lifecycle plugins (clean, resources,
+  jar, install, deploy) that Maven otherwise picks by its own version, so the jars no longer depend on which Maven builds
+  them: Maven 3.9 and 3.10 now produce byte-identical jars. Against 0.3.4, only the manifest's `Created-By` changes
+  (Maven JAR Plugin 3.5.0 → 3.5.1).
+
 ### Documented
 - Installing from Maven Central without CommandBox: `docs/maven/pom.xml` assembles the whole `lib/` folder (all 16 jars,
   byte-identical to the release zip's for 0.3.4), and the README shows the dependencies a Java build adds, since the

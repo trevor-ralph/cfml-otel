@@ -20,13 +20,14 @@ updates:
       # service, added by hand.
       - dependency-name: "lucee/lucee"
         update-types: ["version-update:semver-major"]
-      # The build image stays on a supported JDK: 25 (LTS) rather than 26, which reached end of life when 27 came
-      # out. Dependabot compares Maven tags by a number it builds from the tag, keeping the trailing JDK:
-      # 3.9-eclipse-temurin-25 is 3.9.25 and 3.9-eclipse-temurin-26 is 3.9.26. Ignore versions have to be written
-      # that way; a tag string here is parsed as a pre-release and never matches. A JDK 27 image for Maven 3.9
-      # (3.9.27) would still be proposed. JDK 27 currently exists only for Maven 3.10, which has no arm64 build.
+      # The build image stays on JDK 25, the long-term-support release, not the short-lived JDKs after it (26 is
+      # already end of life, 27 isn't LTS). Dependabot compares Maven tags by a number it builds from the tag,
+      # keeping the trailing JDK: 3.10-eclipse-temurin-25 is 3.10.25 and 3.10-eclipse-temurin-27 is 3.10.27. Ignore
+      # versions have to be written that way; a tag string here is parsed as a pre-release and never matches. The
+      # range skips JDK 26 and later on Maven 3.10; a new Maven minor on a newer JDK (3.11.27) would still be
+      # proposed, and is closed by hand.
       - dependency-name: "maven"
-        versions: ["3.9.26"]
+        versions: [">= 3.10.26, < 3.11"]
 
   # The integration-test runner's base image and its hash-pinned pytest requirements
   - package-ecosystem: docker
