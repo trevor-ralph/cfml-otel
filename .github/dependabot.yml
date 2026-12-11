@@ -24,16 +24,22 @@ updates:
       # already end of life, 27 isn't LTS). Dependabot compares Maven tags by a number it builds from the tag,
       # keeping the trailing JDK: 3.10-eclipse-temurin-25 is 3.10.25 and 3.10-eclipse-temurin-27 is 3.10.27. Ignore
       # versions have to be written that way; a tag string here is parsed as a pre-release and never matches. The
-      # range skips JDK 26 and later on Maven 3.10; a new Maven minor on a newer JDK (3.11.27) would still be
-      # proposed, and is closed by hand.
+      # first range skips JDK 26 and later on Maven 3.10. The second skips the major-only tags: 3-eclipse-temurin-27
+      # is 3.27, which outranks 3.10.25 (no Maven 3 minor gets near 20). A new Maven minor on a newer JDK (3.11.27)
+      # would still be proposed, and is closed by hand.
       - dependency-name: "maven"
-        versions: [">= 3.10.26, < 3.11"]
+        versions: [">= 3.10.26, < 3.11", ">= 3.20, < 4"]
 
   # The integration-test runner's base image and its hash-pinned pytest requirements
   - package-ecosystem: docker
     directory: /tests/integration
     schedule:
       interval: weekly
+    ignore:
+      # Dependabot proposes Python pre-releases (3.16.0a2); stay on stable releases. Move this range to the next
+      # minor once 3.16.0 is out.
+      - dependency-name: "python"
+        versions: [">= 3.16.0a0, < 3.16.0"]
   - package-ecosystem: pip
     directory: /tests/integration
     schedule:
