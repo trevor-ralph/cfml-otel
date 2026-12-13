@@ -132,7 +132,7 @@ services:
     volumes: ["..:/app/cfml-otel:ro", "./agent:/otel:ro", "./coldbox:/opt/coldbox:ro", "./testbox:/opt/testbox:ro", "..:/opt/cbmodules/cfml-otel:ro"]
 
   acf2023:
-    image: adobecoldfusion/coldfusion2023:2023.0.26@sha256:b7003c8c2c50bb6942f31403b903da77774a38500eab87502fde0b1c813b667e
+    image: adobecoldfusion/coldfusion2023:2023.0.27@sha256:73857c47ee00740f73fc8033eb41d5eb9aa01b984d1583b5e548bf2fbcd29d73
     entrypoint: *acf2023-entrypoint
     depends_on: [lgtm]
     ports: ["8941:8500"]
@@ -150,7 +150,7 @@ services:
   # oldest version the bridge supports: the apps load only cfml-otel's bridge jar (CFMLOTEL_BRIDGE_ONLY, read
   # by tests/app, tests/coldbox and tests/specs), the README's "Bridge-only install"
   acf2023-serverapi:
-    image: adobecoldfusion/coldfusion2023:2023.0.26@sha256:b7003c8c2c50bb6942f31403b903da77774a38500eab87502fde0b1c813b667e
+    image: adobecoldfusion/coldfusion2023:2023.0.27@sha256:73857c47ee00740f73fc8033eb41d5eb9aa01b984d1583b5e548bf2fbcd29d73
     entrypoint: *acf2023-entrypoint
     depends_on: [lgtm]
     ports: ["8943:8500"]
@@ -207,7 +207,7 @@ services:
     volumes: ["..:/var/www/cfml-otel:ro", "./coldbox:/opt/coldbox:ro", "./testbox:/opt/testbox:ro", "..:/opt/cbmodules/cfmlotel-renamed:ro"]
 
   acf2023-sdk:
-    image: adobecoldfusion/coldfusion2023:2023.0.26@sha256:b7003c8c2c50bb6942f31403b903da77774a38500eab87502fde0b1c813b667e
+    image: adobecoldfusion/coldfusion2023:2023.0.27@sha256:73857c47ee00740f73fc8033eb41d5eb9aa01b984d1583b5e548bf2fbcd29d73
     entrypoint: *acf2023-entrypoint
     depends_on: [lgtm]
     ports: ["8942:8500"]
