@@ -23,12 +23,15 @@ updates:
       # The build image stays on JDK 25, the long-term-support release, not the short-lived JDKs after it (26 is
       # already end of life, 27 isn't LTS). Dependabot compares Maven tags by a number it builds from the tag,
       # keeping the trailing JDK: 3.10-eclipse-temurin-25 is 3.10.25 and 3.10-eclipse-temurin-27 is 3.10.27. Ignore
-      # versions have to be written that way; a tag string here is parsed as a pre-release and never matches. The
-      # first range skips JDK 26 and later on Maven 3.10. The second skips the major-only tags: 3-eclipse-temurin-27
-      # is 3.27, which outranks 3.10.25 (no Maven 3 minor gets near 20). A new Maven minor on a newer JDK (3.11.27)
-      # would still be proposed, and is closed by hand.
+      # versions have to be written that way; a tag string here is parsed as a pre-release and never matches.
+      # - ">= 3.10.26, < 3.11": JDK 26 and later on Maven 3.10.
+      # - The major-only tags (3-eclipse-temurin-N reads as 3.N), which outrank 3.10.25 from JDK 11 up: the exact
+      #   versions for JDK 11 and 16 to 19 (exact, so 3.11-eclipse-temurin-25, read as 3.11.25, still comes through),
+      #   then everything from 3.20 (no Maven 3 minor gets near 20).
+      # Checked against every maven:*-eclipse-temurin-N tag on Docker Hub (2026-12-13): nothing that outranks the
+      # current tag is left. A new Maven minor on a newer JDK (3.11.27) would still be proposed, and is closed by hand.
       - dependency-name: "maven"
-        versions: [">= 3.10.26, < 3.11", ">= 3.20, < 4"]
+        versions: [">= 3.10.26, < 3.11", "3.11", "3.16", "3.17", "3.18", "3.19", ">= 3.20, < 4"]
 
   # The integration-test runner's base image and its hash-pinned pytest requirements
   - package-ecosystem: docker
