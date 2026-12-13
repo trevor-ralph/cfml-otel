@@ -242,7 +242,7 @@ services:
   # Publishes a release to ForgeBox with CommandBox (dev/forgebox-publish.sh; release.yml runs it)
   forgebox:
     profiles: ["tools"]
-    image: ortussolutions/commandbox:3.24.0@sha256:d05b4952a1a8f178225a329a96345d83d915d8079019ab9896753e049dd15480
+    image: ortussolutions/commandbox:3.25.0@sha256:353e76a007df9436d4fa1654eea2da7ae3db061f22c08840179a07d4ec87b00e
     working_dir: /src
     entrypoint: ["bash", "dev/forgebox-publish.sh"]
     environment:
