@@ -108,7 +108,7 @@ services:
     volumes: ["..:/var/www/cfml-otel:ro", "./agent:/otel:ro", "./coldbox:/opt/coldbox:ro", "./testbox:/opt/testbox:ro", "..:/opt/cbmodules/cfml-otel:ro"]
 
   acf2025:
-    image: adobecoldfusion/coldfusion2025:2025.0.14@sha256:cf1ef045ee1e157b942c07f33a9d38fa2b47615abc8d9efd6bcd4e7b6370b186
+    image: adobecoldfusion/coldfusion2025:2025.0.15@sha256:8d62d9076d248f46d7d64c31901525a4a8274c7446a2a5f5973a574143371385
     entrypoint: *acf2025-entrypoint
     depends_on: [lgtm]
     ports: ["8951:8500"]
@@ -121,7 +121,7 @@ services:
   # ACF with the agent, but its HttpClient instrumentation off (as some ACF setups run, e.g. to match Lucee):
   # httpSpan() / http() must switch to creating the CLIENT span themselves ("span" mode)
   acf2025-nohttp:
-    image: adobecoldfusion/coldfusion2025:2025.0.14@sha256:cf1ef045ee1e157b942c07f33a9d38fa2b47615abc8d9efd6bcd4e7b6370b186
+    image: adobecoldfusion/coldfusion2025:2025.0.15@sha256:8d62d9076d248f46d7d64c31901525a4a8274c7446a2a5f5973a574143371385
     entrypoint: *acf2025-entrypoint
     depends_on: [lgtm]
     ports: ["8953:8500"]
@@ -186,7 +186,7 @@ services:
     volumes: ["..:/var/www/cfml-otel:ro", "./coldbox:/opt/coldbox:ro", "./testbox:/opt/testbox:ro", "..:/opt/cbmodules/cfmlotel-renamed:ro"]
 
   acf2025-sdk:
-    image: adobecoldfusion/coldfusion2025:2025.0.14@sha256:cf1ef045ee1e157b942c07f33a9d38fa2b47615abc8d9efd6bcd4e7b6370b186
+    image: adobecoldfusion/coldfusion2025:2025.0.15@sha256:8d62d9076d248f46d7d64c31901525a4a8274c7446a2a5f5973a574143371385
     entrypoint: *acf2025-entrypoint
     depends_on: [lgtm]
     ports: ["8952:8500"]
