@@ -1,6 +1,8 @@
 # cfml-otel
 
 [![CI](https://github.com/trevor-ralph/cfml-otel/actions/workflows/ci.yml/badge.svg)](https://github.com/trevor-ralph/cfml-otel/actions/workflows/ci.yml)
+[![ForgeBox version](https://www.forgebox.io/api/v1/entry/cfml-otel/badges/version)](https://www.forgebox.io/view/cfml-otel)
+[![ForgeBox downloads](https://www.forgebox.io/api/v1/entry/cfml-otel/badges/downloads)](https://www.forgebox.io/view/cfml-otel)
 
 OpenTelemetry tracing, metrics and logs for **Lucee** and **Adobe ColdFusion**, built on top of the
 [OpenTelemetry javaagent](https://github.com/open-telemetry/opentelemetry-java-instrumentation).
